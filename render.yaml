@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: whatsapp-couples-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn bot:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        value: whatsapp:+14155238886
+      - key: PARTNER_1_PHONE
+        sync: false
+      - key: PARTNER_2_PHONE
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Jerusalem
